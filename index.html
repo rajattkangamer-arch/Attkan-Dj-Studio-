@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pro DJ Studio Mobile</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --card: #161b29;
+      --accent: #00e5ff;
+      --accent2: #ff3d7f;
+      --text: #f3f6fc;
+      --muted: #8c96ad;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .title { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #091018;
+      background: var(--accent);
+      font-size: 0.85rem;
+    }
+    .btn.rec { background: var(--accent2); color: #fff; }
+    .btn.secondary { background: #262f45; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 780px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .deck {
+      background: var(--card);
+      border: 1px solid #252d42;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .deck-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent);
+    }
+    .deck.b .badge {
+      background: rgba(255, 61, 127, 0.18);
+      color: var(--accent2);
+    }
+    .track-name {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 8px 0;
+    }
+    .controls, .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .deck.b input[type="range"] { accent-color: var(--accent2); }
+    .mixer {
+      background: var(--card);
+      border: 1px solid #252d42;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .status { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">🎧 PRO DJ STUDIO</div>
+    <div>
+      <button id="recBtn" class="btn rec">● REC MIX</button>
+      <a id="dlLink" style="display:none" download="dj-mix.webm" class="btn secondary">Download</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- DECK A -->
+    <section class="deck a" id="deckA">
+      <div class="deck-head">
+        <strong>DECK A</strong>
+        <span class="badge" id="timeA">00:00</span>
+      </div>
+      <input type="file" accept="audio/*" data-deck="A" class="fileInput" />
+      <div class="track-name" id="nameA">Koi song upload nahi hua</div>
+      <div class="controls">
+        <button class="btn playBtn" data-deck="A">Play</button>
+        <button class="btn secondary cueBtn" data-deck="A">Cue</button>
+        <button class="btn secondary loopBtn" data-deck="A">Loop: OFF</button>
+      </div>
+      <div class="eq-grid">
+        <div><label>Low</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="A" data-eq="low"></div>
+        <div><label>Mid</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="A" data-eq="mid"></div>
+        <div><label>High</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="A" data-eq="high"></div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Tempo / Speed (0.7x - 1.3x)</label>
+        <input type="range" min="0.7" max="1.3" value="1" step="0.01" data-deck="A" class="rateSlider">
+      </div>
+    </section>
+
+    <!-- DECK B -->
+    <section class="deck b" id="deckB">
+      <div class="deck-head">
+        <strong>DECK B</strong>
+        <span class="badge" id="timeB">00:00</span>
+      </div>
+      <input type="file" accept="audio/*" data-deck="B" class="fileInput" />
+      <div class="track-name" id="nameB">Koi song upload nahi hua</div>
+      <div class="controls">
+        <button class="btn playBtn" data-deck="B">Play</button>
+        <button class="btn secondary cueBtn" data-deck="B">Cue</button>
+        <button class="btn secondary loopBtn" data-deck="B">Loop: OFF</button>
+      </div>
+      <div class="eq-grid">
+        <div><label>Low</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="B" data-eq="low"></div>
+        <div><label>Mid</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="B" data-eq="mid"></div>
+        <div><label>High</label><input type="range" min="-18" max="12" value="0" step="0.5" data-deck="B" data-eq="high"></div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Tempo / Speed (0.7x - 1.3x)</label>
+        <input type="range" min="0.7" max="1.3" value="1" step="0.01" data-deck="B" class="rateSlider">
+      </div>
+    </section>
+  </div>
+
+  <div class="mixer">
+    <label>Crossfader (Deck A ◀━━━━━━━▶ Deck B)</label>
+    <input id="crossfader" type="range" min="0" max="1" value="0.5" step="0.01" />
+    <div class="status" id="statusText">Ready — Dono decks mein audio files select karein.</div>
+  </div>
+
+  <script>
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let ctx, dest, recorder, chunks = [];
+
+    function initAudio() {
+      if (ctx) return;
+      ctx = new AudioCtx();
+      dest = ctx.createMediaStreamDestination();
+    }
+
+    function createDeck(id) {
+      const audio = new Audio();
+      audio.crossOrigin = "anonymous";
+      let source, low, mid, high, gain, cueTime = 0, loop = false;
+
+      function connect() {
+        initAudio();
+        if (source) return;
+        source = ctx.createMediaElementSource(audio);
+        low = ctx.createBiquadFilter(); low.type = "lowshelf"; low.frequency.value = 250;
+        mid = ctx.createBiquadFilter(); mid.type = "peaking"; mid.frequency.value = 1000; mid.Q.value = 1;
+        high = ctx.createBiquadFilter(); high.type = "highshelf"; high.frequency.value = 4000;
+        gain = ctx.createGain();
+
+        source.connect(low);
+        low.connect(mid);
+        mid.connect(high);
+        high.connect(gain);
+        gain.connect(ctx.destination);
+        gain.connect(dest);
+      }
+
+      audio.addEventListener("ended", () => {
+        if (loop) { audio.currentTime = cueTime; audio.play(); }
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        const s = Math.floor(audio.currentTime || 0);
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        document.getElementById("time" + id).textContent = `${mm}:${ss}`;
+      });
+
+      return {
+        audio,
+        loadFile(file) {
+          connect();
+          audio.src = URL.createObjectURL(file);
+          cueTime = 0;
+          document.getElementById("name" + id).textContent = file.name;
+        },
+        togglePlay(btn) {
+          connect();
+          if (ctx.state === "suspended") ctx.resume();
+          if (audio.paused) { audio.play(); btn.textContent = "Pause"; }
+          else { audio.pause(); btn.textContent = "Play"; }
+        },
+        setCue() {
+          if (!audio.paused) cueTime = audio.currentTime;
+          else audio.currentTime = cueTime;
+        },
+        toggleLoop(btn) {
+          loop = !loop;
+          audio.loop = loop;
+          btn.textContent = loop ? "Loop: ON" : "Loop: OFF";
+        },
+        setEq(band, val) {
+          connect();
+          if (band === "low") low.gain.value = val;
+          if (band === "mid") mid.gain.value = val;
+          if (band === "high") high.gain.value = val;
+        },
+        setRate(val) { audio.playbackRate = val; },
+        setGain(val) { if (gain) gain.gain.value = val; }
+      };
+    }
+
+    const decks = { A: createDeck("A"), B: createDeck("B") };
+
+    document.querySelectorAll(".fileInput").forEach(inp => {
+      inp.addEventListener("change", e => {
+        const f = e.target.files[0];
+        if (f) decks[inp.dataset.deck].loadFile(f);
+      });
+    });
+
+    document.querySelectorAll(".playBtn").forEach(btn => {
+      btn.addEventListener("click", () => decks[btn.dataset.deck].togglePlay(btn));
+    });
+
+    document.querySelectorAll(".cueBtn").forEach(btn => {
+      btn.addEventListener("click", () => decks[btn.dataset.deck].setCue());
+    });
+
+    document.querySelectorAll(".loopBtn").forEach(btn => {
+      btn.addEventListener("click", () => decks[btn.dataset.deck].toggleLoop(btn));
+    });
+
+    document.querySelectorAll("input[data-eq]").forEach(sl => {
+      sl.addEventListener("input", () => decks[sl.dataset.deck].setEq(sl.dataset.eq, Number(sl.value)));
+    });
+
+    document.querySelectorAll(".rateSlider").forEach(sl => {
+      sl.addEventListener("input", () => decks[sl.dataset.deck].setRate(Number(sl.value)));
+    });
+
+    const cf = document.getElementById("crossfader");
+    function updateCrossfader() {
+      const v = Number(cf.value);
+      decks.A.setGain(Math.cos(v * Math.PI * 0.5));
+      decks.B.setGain(Math.sin(v * Math.PI * 0.5));
+    }
+    cf.addEventListener("input", updateCrossfader);
+
+    const recBtn = document.getElementById("recBtn");
+    const dlLink = document.getElementById("dlLink");
+    recBtn.addEventListener("click", () => {
+      initAudio();
+      if (!recorder || recorder.state === "inactive") {
+        chunks = [];
+        recorder = new MediaRecorder(dest.stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "audio/webm" });
+          dlLink.href = URL.createObjectURL(blob);
+          dlLink.style.display = "inline-block";
+          document.getElementById("statusText").textContent = "Recording ready — Download button dabayein.";
+        };
+        recorder.start();
+        recBtn.textContent = "■ STOP REC";
+        document.getElementById("statusText").textContent = "Mix record ho raha hai...";
+      } else {
+        recorder.stop();
+        recBtn.textContent = "● REC MIX";
+      }
+    });
+  </script>
+</body>
+</html>
